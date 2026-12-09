@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235556-9572-DasOnbTomographyHolevoRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$, let $n=d^2-1$ and let $(B_j)_{j=1}^n$ be a Hilbert–Schmidt orthonormal basis of the real vector space of traceless Hermitian $d\\times d$ complex matrices. For every $\\theta\\in\\mathbb R^n$ for which the matrix\n$$\n\\rho_\\theta=\\frac{I_d}{d}+\\sum_{j=1}^n\\theta_j B_j\n$$\nis positive semidefinite, prove that the identity-weight Nagaoka–Hayashi and Holevo Cramér–Rao bounds satisfy\n$$\nC_{\\mathrm{NHCRB}}[\\rho_\\theta]\\le (d+1)\\,C_{\\mathrm{HCRB}}[\\rho_\\theta].\n$$\nThe basis is normalized by $\\operatorname{tr}(B_j B_k)=\\delta_{jk}$, so $\\operatorname{tr}(\\rho_\\theta)=1$ follows from the model. The inequality gives the pointwise upper bound $d+1$ on the NHCRB-to-HCRB ratio.",
+          "title": "Das et al.’s NHCRB-to-HCRB conjecture for full orthonormal qudit tomography",
+          "value": "The bound gives the sharp dependence on dimension of the largest NHCRB-to-HCRB ratio in full orthonormal qudit tomography. Theorem 2 of the source supplies attainment at the maximally mixed state."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$，令 $n=d^2-1$，取无迹 Hermitian 复 $d\\times d$ 矩阵所成实向量空间的任意 Hilbert–Schmidt 正交归一基 $(B_j)_{j=1}^n$。对每个使\n$$\n\\rho_\\theta=\\frac{I_d}{d}+\\sum_{j=1}^n\\theta_j B_j\n$$\n为半正定矩阵的 $\\theta\\in\\mathbb R^n$，证明单位权重下的 Nagaoka–Hayashi 与 Holevo Cramér–Rao 界满足\n$$\nC_{\\mathrm{NHCRB}}[\\rho_\\theta]\\le (d+1)\\,C_{\\mathrm{HCRB}}[\\rho_\\theta].\n$$\n基的归一化为 $\\operatorname{tr}(B_j B_k)=\\delta_{jk}$，模型自动满足 $\\operatorname{tr}(\\rho_\\theta)=1$。该不等式给出每个状态下 NHCRB 与 HCRB 比值的上界 $d+1$。",
+          "title": "Das 等关于多能级量子态完整正交归一层析的 NHCRB 与 HCRB 比值猜想",
+          "value": "该上界确定了多能级量子态完整正交归一层析中 NHCRB 与 HCRB 最大比值对维数的精确依赖。原文定理 2 给出在最大混态处达到上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aritra Das",
+          "Lorcán O. Conlon",
+          "Jun Suzuki",
+          "Simon K. Yung",
+          "Ping K. Lam",
+          "Syed M. Assad"
+        ],
+        "locator": "arXiv:2405.09622v2, §3.2.1, p. 8, left column, paragraph immediately after Theorem 3. The proposed bound is the sentence beginning “Thus for the linear GMM model”.",
+        "path": "README.md",
+        "prior_credit": "Das et al. prove that the ratio equals d+1 at the maximally mixed state (Theorem 2) and give the universal upper bound d+2 for orthonormal tomography (Theorem 3). The cited TrureTuring Lean result proves the proposed pointwise d+1 bound for every dimension d ≥ 2, every full orthonormal traceless Hermitian basis and every positive semidefinite model state with identity weight.",
+        "revision": "e58c950c19b227a2161c381403f1d4b51ab6d8b8",
+        "sha256": "d4e7c85515968e322b0dc23f02adf5a6c5d1d3748a5fa8426581a33a9193d41f"
+      },
+      "state": "preparing",
+      "target_digest": "65f760564044028aa779a3038903ab5099967e59c7e1d2dd60552a0463b165a2"
+    }
+  }
 }
