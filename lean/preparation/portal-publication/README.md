@@ -44,3 +44,25 @@ The portal freezes the statement below and registers the exact [Lean target](../
     C_{\mathrm{NHCRB}}[\rho_\theta]=\inf_{X,L}
     \operatorname{Re}\sum_{j=1}^n\operatorname{tr}(\rho_\theta L_{jj})-\sum_{j=1}^n\theta_j^2.
     $$
+
+## Source attribution
+
+Authors: Aritra Das, Lorcán O. Conlon, Jun Suzuki, Simon K. Yung, Ping K. Lam, Syed M. Assad
+
+Location: arXiv:2405.09622v2, §3.2.1, p. 8, left column, paragraph immediately after Theorem 3. The proposed bound is the sentence beginning “Thus for the linear GMM model”.
+
+Das et al. prove that the ratio equals d+1 at the maximally mixed state (Theorem 2) and give the universal upper bound d+2 for orthonormal tomography (Theorem 3). The cited TrureTuring Lean result proves the proposed pointwise d+1 bound for every dimension d ≥ 2, every full orthonormal traceless Hermitian basis and every positive semidefinite model state with identity weight.
+
+Previous manuscript commit: `e58c950c19b227a2161c381403f1d4b51ab6d8b8`
+
+## 中文题面
+
+对每个整数 $d\ge 2$，令 $n=d^2-1$，取无迹 Hermitian 复 $d\times d$ 矩阵所成实向量空间的任意 Hilbert–Schmidt 正交归一基 $(B_j)_{j=1}^n$。对每个使
+$$
+\rho_\theta=\frac{I_d}{d}+\sum_{j=1}^n\theta_j B_j
+$$
+为半正定矩阵的 $\theta\in\mathbb R^n$，证明单位权重下的 Nagaoka–Hayashi 与 Holevo Cramér–Rao 界满足
+$$
+C_{\mathrm{NHCRB}}[\rho_\theta]\le (d+1)\,C_{\mathrm{HCRB}}[\rho_\theta].
+$$
+基的归一化为 $\operatorname{tr}(B_j B_k)=\delta_{jk}$，模型自动满足 $\operatorname{tr}(\rho_\theta)=1$。该不等式给出每个状态下 NHCRB 与 HCRB 比值的上界 $d+1$。

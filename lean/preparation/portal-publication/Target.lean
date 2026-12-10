@@ -4,9 +4,9 @@ open scoped BigOperators ComplexOrder MatrixOrder
 open Matrix
 
 /-- The trace norm is the real trace of the positive square root of Aᴴ A. -/
-open Classical in
 noncomputable def DasOnbTomography.traceNorm {m n R : Type*}
     [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=
+  open Classical in
   RCLike.re (CFC.sqrt (Aᴴ * A)).trace
 
 /-- Hilbert–Schmidt orthonormal traceless Hermitian matrices, with source normalization. -/
