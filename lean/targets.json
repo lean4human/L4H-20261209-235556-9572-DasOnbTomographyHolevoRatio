@@ -36,11 +36,11 @@
         "locator": "arXiv:2405.09622v2, §3.2.1, p. 8, left column, paragraph immediately after Theorem 3. The proposed bound is the sentence beginning “Thus for the linear GMM model”.",
         "path": "README.md",
         "prior_credit": "Das et al. prove that the ratio equals d+1 at the maximally mixed state (Theorem 2) and give the universal upper bound d+2 for orthonormal tomography (Theorem 3). The cited TrureTuring Lean result proves the proposed pointwise d+1 bound for every dimension d ≥ 2, every full orthonormal traceless Hermitian basis and every positive semidefinite model state with identity weight.",
-        "revision": "e58c950c19b227a2161c381403f1d4b51ab6d8b8",
-        "sha256": "d4e7c85515968e322b0dc23f02adf5a6c5d1d3748a5fa8426581a33a9193d41f"
+        "revision": "2e16147eafe13188674b0e80e02f1ad697e6db7c",
+        "sha256": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d"
       },
       "state": "preparing",
-      "target_digest": "65f760564044028aa779a3038903ab5099967e59c7e1d2dd60552a0463b165a2"
+      "target_digest": "ec42fd5c21dfe0144aa06171fada7cebae6ff1bd15aace278272046721dd7164"
     }
   }
 }
