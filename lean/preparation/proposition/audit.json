@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is allowed and has three operators. Dimension one and families of fewer than d squared minus one directions are outside this clause.",
+      "clause": "full-onb",
+      "conclusion": "The cost comparison applies to every basis with this normalization, including the generalized Gell-Mann basis.",
+      "definitions": "Each family member is Hermitian and traceless. Its trace product with every other member is the Kronecker delta.",
+      "dependencies": "Section 5.2 Eqs. (23) and (30), Lemma 1 and the invariance statement on p. 7 justify passing to any orthonormal basis.",
+      "hypotheses": "The full cardinality equals the real dimension of the traceless Hermitian space. Orthogonality with unit norms gives linear independence and hence a basis.",
+      "nonvacuity": "The paper supplies normalized generalized Gell-Mann matrices for every dimension in scope, so the ONB antecedent is realizable.",
+      "quantifiers": "The target ranges over every natural dimension at least two and every indexed family with exactly d squared minus one members.",
+      "scope_and_credit": "This clause concerns the identity-weight basis change of Das et al. General nonorthonormal reparameterizations belong to the distinct weighted question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript identifies a deliberate extension of the paper’s full-rank ratio convention to the singular positive semidefinite boundary.",
+      "clause": "linear-state",
+      "conclusion": "The inequality is evaluated at the density matrix corresponding to each individual admissible parameter vector.",
+      "definitions": "The model is the normalized identity plus the parameter-weighted sum of basis matrices. Their zero traces imply that the model has trace one.",
+      "dependencies": "The normalization is fixed by Eq. (23) and the maximally mixed state in Theorem 2. The trace-one identity term is retained under the orthogonal basis change of Lemma 1.",
+      "hypotheses": "The dimension lower bound guarantees the scalar denominator is nonzero. Positive semidefiniteness appears explicitly in wishpool_target_prop.",
+      "nonvacuity": "At the zero parameter vector the model is the positive definite normalized identity, so the state restriction is nonempty.",
+      "quantifiers": "For every full ONB, the proposition quantifies over all real parameter vectors whose resulting model state is positive semidefinite.",
+      "scope_and_credit": "Das et al. supply the linear Gell-Mann model. The TrureTuring archive fixes the pointwise extension to singular admissible states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constraint is algebraic at each admissible state and remains defined at a singular boundary state.",
+      "clause": "local-unbiasedness",
+      "conclusion": "IsLUB preserves both trace equalities, the matrix-Hermitian condition and the same feasible operator families in the two objectives.",
+      "definitions": "The first uncentered moment equals the parameter θ_k. The derivative of the affine model in direction j is the basis matrix B_j.",
+      "dependencies": "The paper’s Eq. (5) and the specialization in Eq. (26) give the local unbiasedness equations used here.",
+      "hypotheses": "The locally unbiased constraints apply to the optimization variables in both costs. Identity weight is used for the parameter error cost.",
+      "nonvacuity": "The registered basis_is_lub statement supplies the basis family itself for every parameter vector under the ONB hypothesis.",
+      "quantifiers": "There is one Hermitian variable per parameter. The first equality ranges over k and the second over every pair j,k.",
+      "scope_and_credit": "The uncentered convention is that of Das et al. The separate parameter-square subtraction is retained in each cost.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero imaginary covariance gives zero trace norm. The Gram matrix square root applies to singular as well as nonsingular matrices.",
+      "clause": "covariance-entries",
+      "conclusion": "The hcrb definition combines the real trace of Z with the trace norm of its entrywise imaginary part, as in Eq. (6).",
+      "definitions": "The jk entry is the trace of the ordered product rho X_j X_k. Lean embeds the entrywise imaginary values back into complex matrices.",
+      "dependencies": "Equation (6) gives the ordered covariance entries and the imaginary part used in the Holevo objective.",
+      "hypotheses": "The fixed state is the affine density model and the variables are locally unbiased Hermitian operators under IsLUB.",
+      "nonvacuity": "A locally unbiased family exists, so the covariance definition is evaluated on a concrete feasible family in every admissible model.",
+      "quantifiers": "The covariance matrix has one row and one column for every parameter. Its entry formula holds for each ordered pair of indices.",
+      "scope_and_credit": "The frozen definitions implement the paper’s uncentered matrix input to the Holevo objective and do not depend on any conjectural bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Gram matrix and its square root may be singular. The zero matrix has trace norm zero.",
+      "clause": "trace-norm",
+      "conclusion": "The term in the Holevo cost is the stated trace norm of Im Z. Viewing its real entries in the complex field preserves the singular values.",
+      "definitions": "The helper forms the Gram matrix Aᴴ A, applies the positive square root and returns the real part of its trace, which agrees with the sum of singular values.",
+      "dependencies": "The definition follows the sentence after Eq. (6) and uses Mathlib’s continuous functional calculus square root. The open Classical scope is local to this definition body.",
+      "hypotheses": "The Gram matrix is positive semidefinite for every input, and its positive square root is Hermitian with a real trace.",
+      "nonvacuity": "The trace norm is defined for every feasible covariance, including the one obtained from the registered basis operator family.",
+      "quantifiers": "The Lean helper allows every finite matrix over an RCLike scalar type. The Holevo objective applies it to the square complex matrix of entrywise imaginary values.",
+      "scope_and_credit": "The helper formalizes the trace norm convention in Das et al. and stays within the identity-weight objective of the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cost expression is defined at zero and for singular positive semidefinite model states. The paper’s quotient convention is separately qualified.",
+      "clause": "holevo-cost",
+      "conclusion": "The target uses the same scalar Holevo cost as Eq. (6), with the infimum spelling and a real trace whose value is unchanged on Hermitian covariance.",
+      "definitions": "The optimized term is the real trace of Z plus the trace norm of entrywise Im Z. The full sum of squared parameters is subtracted outside the infimum.",
+      "dependencies": "Equation (6) supplies the objective. Registered holevo_exact and holevo_lower give a singleton cost set and the positive lower bound (d squared minus one) divided by d.",
+      "hypotheses": "The cost set uses IsLUB and the matrix of Eq. (6). The unit-weight setting of the source is the unweighted trace of the mean-square error.",
+      "nonvacuity": "The registered holevo_exact lemma identifies the feasible cost set with the singleton from the basis family, giving a genuine finite minimum in this full model.",
+      "quantifiers": "The real cost is an infimum over all locally unbiased Hermitian families at the fixed dimension, basis and model parameter.",
+      "scope_and_credit": "This is Das et al.’s HCRB. The frozen claim compares it with NHCRB and does not encode estimation attainability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness permits a kernel, so feasible block matrices on the boundary of the cone remain in the domain.",
+      "clause": "nagaoka-hayashi-feasibility",
+      "conclusion": "The constraint is the semidefinite order L ≥ XXᵀ in Eq. (4), with transpose over the parameter index and a Hermitian operator in each component of X.",
+      "definitions": "IsAdmissible indexes one matrix by parameter–quantum pairs. Its jk block is L_jk minus the product X_j X_k.",
+      "dependencies": "Eq. (4) and the product Hilbert space following Eq. (5) fix the domain. For Hermitian X, the block matrix XXᵀ is already positive semidefinite.",
+      "hypotheses": "Each block is Hermitian, L_jk equals L_kj, and positive semidefiniteness is required of the whole block matrix together with local unbiasedness for X.",
+      "nonvacuity": "The registered primal_admissible lemma gives feasible blocks with the basis operator family for all dimensions and ONBs in scope.",
+      "quantifiers": "For each candidate X and L, block Hermiticity and block symmetry range over every ordered parameter pair j,k.",
+      "scope_and_credit": "The feasible set implements the source’s NHCRB semidefinite relaxation. The exact MICRB has separate measurement constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The objective and its lower bound use positive semidefiniteness and extend to rank-deficient ρ within the archived target.",
+      "clause": "nagaoka-hayashi-cost",
+      "conclusion": "The scalar NHCRB cost matches Eq. (4) in infimum form. Translation by the common parameter-square sum preserves the individual optimization value.",
+      "definitions": "The real sum of traces of ρ L_jj is the trace of the product of I_n ⊗ ρ with L. The parameter-square sum is subtracted after the infimum.",
+      "dependencies": "Eq. (4) supplies the trace objective. At the fixed TrureTuring revision, nagaoka_upper uses a witness and boundedness before applying csInf_le.",
+      "hypotheses": "The joint feasible set combines IsLUB and IsAdmissible. Hermiticity of ρ and the diagonal blocks makes each diagonal trace real.",
+      "nonvacuity": "The registered primal candidate supplies a finite feasible value, and admissible_cost_nonneg bounds every uncentered feasible cost below by zero.",
+      "quantifiers": "The infimum jointly quantifies over the operator family X and all feasible blocks L at each state.",
+      "scope_and_credit": "The target uses the NHCRB of Das et al. and makes no assertion that a POVM attains this relaxed value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 2 supplies attainment at the normalized identity in the paper. The frozen proposition also applies on the singular model boundary.",
+      "clause": "pointwise-conclusion",
+      "conclusion": "NHCRB is the left side and HCRB multiplied by d+1 is the right side. The registered positive HCRB bound justifies the ratio reading.",
+      "definitions": "The two costs are the named real infima at the same model state. The factor d+1 is cast to the real scalar type.",
+      "dependencies": "Section 3.2.1 p. 8 proposes d+1 after Theorem 3, Eq. (9) defines the ratio and Theorem 2 gives the equality witness.",
+      "hypotheses": "The antecedents are exactly the dimension bound, the ONB condition and model-state positive semidefiniteness. The costs use identity weight.",
+      "nonvacuity": "The maximally mixed state is an admissible test case. The two infima are nonempty and bounded, and the quotient has positive denominator.",
+      "quantifiers": "There is a universal comparison for every dimension at least two, every full normalized ONB and every admissible real parameter vector.",
+      "scope_and_credit": "Das et al. propose the bound and prove the equality at the maximally mixed state. TrureTuring result proves the inequality on the archived scope, including singular states.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8e5d43555051fe097fcac3ddd14ba68cfe5592a1e8ffe1c2d1a56100c8e9721",
+  "repository": "lean4human/L4H-20261209-235556-9572-DasOnbTomographyHolevoRatio",
+  "reviewer_operation": "site-review-LcTXLZoxCUNyVppokvKEmyHmOmfdVsKY2VyNpYQWWPo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses account for the universal dimensions and bases, the normalized affine density model, the operator constraints, covariance and trace norm, both scalar objectives, the joint block cone and the direction of the pointwise bound. The frozen English and Chinese statements match these clauses. The source’s full-rank ratio convention and the archived singular-state extension are explicit, and the original theorem on attainment is credited separately.",
+  "source_digest": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d",
+  "target_id": "proposition"
+}
