@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 2 there are three basis elements. The lower dimension bound excludes the degenerate empty tomography problem at d = 1.",
+      "clause": "dimension-and-basis",
+      "conclusion": "The conclusion concerns the full parameter tomography model for every such basis, consistent with the paper’s orthonormal basis-change invariance.",
+      "definitions": "The matrices are complex Hermitian and traceless, with trace inner products equal to Kronecker deltas. The real dimension of the traceless Hermitian space is exactly d squared minus one, so orthonormality of this many vectors makes them a basis.",
+      "dependencies": "The finite index Fin (d ^ 2 - 1), complex matrix type, IsHermitian and matrix trace implement the real Hermitian orthonormal system.",
+      "hypotheses": "The target assumes 2 ≤ d and IsTracelessONB d b, whose three conjuncts encode Hermiticity, tracelessness and source normalization.",
+      "nonvacuity": "For each d ≥ 2 the real traceless Hermitian matrix space admits a Hilbert–Schmidt orthonormal basis, for example a suitably normalized generalized Gell-Mann basis.",
+      "quantifiers": "The target ranges over every natural dimension at least two, every indexed family of size d squared minus one, and every valid real parameter vector.",
+      "scope_and_credit": "Das et al., §3.2.1 p. 7 and §5.2 pp. 14–15, Eqs. (23), (27), (30) and Lemma 1 support the full linear ONB scope for identity weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full-rank states in §3.1 belong to this domain, and singular PSD boundary states are also included as explicitly disclosed in both source descriptions.",
+      "clause": "model-and-state-domain",
+      "conclusion": "The inequality is pointwise at each allowed model state, including the PSD extension registered by the TrureTuring archive.",
+      "definitions": "The model sums the real coefficients embedded in ℂ against the traceless Hermitian basis and adds the scalar identity matrix I_d/d.",
+      "dependencies": "The matrix scalar action, finite sum and PosSemidef use Mathlib matrix operations. The fixed upstream claim uses the same model and PSD requirement.",
+      "hypotheses": "The positive semidefinite hypothesis appears explicitly in wishpool_target_prop after the universal θ binder. The dimension and basis assumptions ensure the state has trace one.",
+      "nonvacuity": "Taking every θ_j equal to zero produces I_d/d, which is positive definite for every d ≥ 2 and thus provides an admissible model state.",
+      "quantifiers": "For each dimension and basis the target quantifies over all real functions θ on Fin (d ^ 2 - 1) whose model matrix is positive semidefinite.",
+      "scope_and_credit": "The paper’s §5.2 Eqs. (23) and (27) give the linear parameterization and §3.1 specifies a full-rank ratio convention. The archived pointwise formulation extends to singular states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace identity remains valid for rank-deficient PSD model states because its derivation depends only on normalization and d being nonzero.",
+      "clause": "normalization-and-trace",
+      "conclusion": "Unit trace follows from the explicit model definition and the basis conditions, so the cost definitions use density matrices in the quantified domain.",
+      "definitions": "The trace of the identity matrix is d and every basis matrix has trace zero, hence the affine model always has trace one for d ≥ 2.",
+      "dependencies": "Mathlib matrix trace, scalar multiplication and linearity give the trace-one relation. The fixed declaration includes model_trace at lines 97–102.",
+      "hypotheses": "The encoded hypotheses include basis Hermiticity, zero trace and the delta normalization of all pairwise trace products.",
+      "nonvacuity": "The zero parameter state satisfies the trace-one relation, and the normalized Gell-Mann basis realizes the trace orthogonality constraints.",
+      "quantifiers": "Tracelessness is required at every basis index and the orthogonality equality holds for every pair of indices j and k.",
+      "scope_and_credit": "The paper’s normalizations in §5.2 and the fixed archive’s model_trace agree with the frozen README and the target’s basis predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "These expectation and derivative equations make sense for the full-rank states of the source as well as the explicit PSD boundary extension.",
+      "clause": "identity-weight-and-local-unbiasedness",
+      "conclusion": "Both infimum definitions require the identical IsLUB d b θ x predicate and use X with the uncentered covariance convention.",
+      "definitions": "The uncentered local unbiasedness constraints use Tr(ρ X_k) = θ_k and Tr(B_j X_k) = δ_jk, since the derivative of the affine state with respect to θ_j is B_j.",
+      "dependencies": "The definition uses Hermitian complex matrices, products, traces, real-to-complex coercions and the finite-index equality test for Kronecker deltas.",
+      "hypotheses": "Identity weight is fixed by the absence of any independent weight matrix and by the unit coefficients of the parameter sums in both costs.",
+      "nonvacuity": "Choosing X = B satisfies the expectation and derivative equations by tracelessness and orthonormality. The fixed declaration records basis_is_lub and unique_lub.",
+      "quantifiers": "Each cost optimizes over n-indexed families X, with Hermiticity and the expectation equation at every k and the derivative equation at every j and k.",
+      "scope_and_credit": "The uncentered conditions correspond to Das et al., §2 p. 4 Eq. (5), and the selected identity weight is the source’s orthonormal tomography regime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues and singular matrices are permitted by the square-root definition of the trace norm, including a zero imaginary-part matrix.",
+      "clause": "covariance-and-trace-norm",
+      "conclusion": "The resulting norm is the nonnegative real quantity added to the real covariance trace in the Holevo objective.",
+      "definitions": "zMatrix implements the product in the indicated order, imPart takes the imaginary part entrywise with complex embedding, and traceNorm takes the real trace of the positive square root of AᴴA.",
+      "dependencies": "The target defines CFC.sqrt of AᴴA directly. The registered fixed trace norm is FiniteTraceDistance.traceNorm at the cited upstream commit, lines 270–274.",
+      "hypotheses": "The state and the Hermitian locally unbiased family are the arguments of the covariance matrix. The imaginary-part trace norm is a matrix norm rather than an entrywise norm.",
+      "nonvacuity": "The square matrix obtained from the feasible family X = B always has finite entries, so a trace-norm value exists for the intended finite-dimensional problem.",
+      "quantifiers": "For every pair j and k the covariance entry is Tr(ρ X_j X_k), and the trace norm applies to the entire n by n imaginary-part matrix.",
+      "scope_and_credit": "The covariance and trace-norm conventions are registered at Das et al., §2 p. 5 Eq. (6). The archive uses this same uncentered representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At θ = 0 the parameter-square correction is zero. The same expression remains meaningful at singular PSD states in the registered extension.",
+      "clause": "holevo-cost",
+      "conclusion": "hcrb is a real number with the precise HCRB objective and subtraction from the frozen formula, defining the right-hand cost in the final inequality.",
+      "definitions": "The objective adds the real trace of Z and the trace norm of entrywise Im Z, then subtracts the sum of squared real parameters outside the infimum.",
+      "dependencies": "The Lean expression uses sInf on a set of real objective values, zMatrix.trace.re, traceNorm of imPart, and a finite sum of individual parameter squares.",
+      "hypotheses": "The feasible set is determined by IsLUB d b θ x with identity weight and the common finite-dimensional affine model state.",
+      "nonvacuity": "The fixed source records basis_is_lub and unique_lub, yielding a nonempty singleton family of covariance objectives, and holevo_lower gives a strictly positive bound for d ≥ 2.",
+      "quantifiers": "For each fixed d, basis and parameter vector the infimum ranges over all real objective values arising from Hermitian locally unbiased families X.",
+      "scope_and_credit": "Das et al., §2 p. 5 Eq. (6) gives the Holevo optimization. The fixed source lines 71–76 encode the archived identity-weight cost.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix constraint is semidefinite, so zero eigenvalues of the block difference are allowed, and the state itself also may lie on the PSD boundary.",
+      "clause": "nagaoka-hayashi-admissibility",
+      "conclusion": "These are exactly the additional semidefinite feasibility requirements applied in nhcrb together with IsLUB.",
+      "definitions": "The blocks are individually Hermitian and symmetric under swapping the two parameter indices. The product index constructs the full nd by nd matrix with block L_jk − X_j X_k.",
+      "dependencies": "The product type Fin n × Fin d for rows and columns represents the parameter and quantum indices. Matrix.PosSemidef is applied to that entire difference.",
+      "hypotheses": "IsAdmissible imposes positive semidefiniteness on the full block matrix and the two separate Hermiticity and symmetry conditions for every pair j, k.",
+      "nonvacuity": "The fixed source exhibits a feasible primal block family, with primal_admissible at lines 497–499. It therefore supplies feasibility for every valid full ONB.",
+      "quantifiers": "The Nagaoka–Hayashi optimization includes the same indexed family X and all two-index families of d by d blocks L.",
+      "scope_and_credit": "The source’s §2 p. 4 Eq. (4) provides this SDP constraint. The frozen and upstream constraints agree, including the matrix product order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the maximally mixed state the subtraction vanishes, and the frozen pointwise formulation permits PSD boundary states without changing the constraint.",
+      "clause": "nagaoka-hayashi-cost",
+      "conclusion": "nhcrb is the real Nagaoka–Hayashi value on the left of the desired inequality and includes exactly the same parameter-square correction as hcrb.",
+      "definitions": "The real part of the summed state-weighted diagonal block traces is the unit-weight objective, with the common sum of squared parameters subtracted after taking the infimum.",
+      "dependencies": "The finite sum of traces of ρ times the diagonal blocks, its real part, and sInf of the feasible real objective values encode the frozen expression directly.",
+      "hypotheses": "The witnesses must satisfy both IsLUB and IsAdmissible. The model arguments and unit weights are shared with the Holevo cost.",
+      "nonvacuity": "The fixed declaration records primal_admissible, admissible_cost_nonneg, and nagaoka_upper, which justify a feasible and bounded-below objective set for intended PSD states.",
+      "quantifiers": "For each fixed model state the infimum ranges over every pair of a locally unbiased family X and a feasible symmetric Hermitian block family L.",
+      "scope_and_credit": "The optimization and unbiasedness conventions are in Das et al., §2 p. 4 Eqs. (4)–(5). Fixed upstream lines 78–82 use the same cost.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s full-rank model maximum is covered pointwise. The frozen source explicitly extends the inequality to singular PSD states. Theorem 2 attains d+1 at θ = 0 in the full-rank domain.",
+      "clause": "pointwise-bound",
+      "conclusion": "The conclusion is nhcrb d b θ ≤ ((d : ℝ) + 1) * hcrb d b θ, which has the upper-bound direction and the same multiplicative dimensional factor as the conjecture.",
+      "definitions": "The two scalar costs are exactly the previously defined identity-weight SDP and Holevo infimum, with the same basis, state and parameter-square subtraction.",
+      "dependencies": "The proof target expands to the upstream claim at lines 84–89 using matching local definitions. The fixed result at lines 662–671 is a proof of that claim.",
+      "hypotheses": "The sole outer domain restrictions are the dimension lower bound, IsTracelessONB and positive semidefiniteness of the model. Unit weight is incorporated into the definitions.",
+      "nonvacuity": "The fixed upstream declaration holevo_lower bounds the HCRB below by (d²−1)/d, which is positive for d ≥ 2. The ratio interpretation is therefore meaningful, and θ = 0 is feasible.",
+      "quantifiers": "The proposition universally quantifies over all d ≥ 2, all full orthonormal traceless Hermitian systems b, and all real θ defining PSD model states.",
+      "scope_and_credit": "Das et al., §3.2.1 p. 8 immediately after Theorem 3 propose the d+1 model maximum. Theorem 2 proves attainment and Theorem 3 supplies the earlier d+2 upper bound. The registered TrureTuring result establishes the stronger pointwise PSD formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbf75cdfc28242ce0fe61ba7ac798c2a833efc50346aecf3202c1c06c6e140e7",
+  "repository": "lean4human/L4H-20261209-235556-9572-DasOnbTomographyHolevoRatio",
+  "reviewer_operation": "site-review-KEP_myFkvu0QvyfRgrONwbYR2j0uoTmu8hPDPh1y2-Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README fixes the full ONB identity-weight pointwise upper bound from the registered §3.2.1 conjecture, with the expressly disclosed PSD extension of its full-rank ratio domain. Its complete model, quantifier scope, basis normalization, state trace, locally unbiased constraints, covariance, trace norm, both objective infima, common subtraction, SDP constraints and final inequality are covered by the nine anchored clauses. Theorem 2 of the source gives attainment at the maximally mixed state, and the fixed upstream positive HCRB lower bound allows the stated ratio interpretation. The registered independent questions on other models, weights, parameter counts, purity and MICRB have distinct source coordinates. The decoded English and Chinese formulas express identical mathematical data, and the frozen target digest equals the actual requested target.",
+  "source_digest": "d4e7c85515968e322b0dc23f02adf5a6c5d1d3748a5fa8426581a33a9193d41f",
+  "target_id": "proposition"
+}
