@@ -1,0 +1,128 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d\\ge 2$, let $n=d^2-1$ and let $(B_j)_{j=1}^n$ be a Hilbert–Schmidt orthonormal basis of the real vector space of traceless Hermitian $d\\times d$ complex matrices.",
+      "id": "full-onb",
+      "lean_fragment": "def DasOnbTomography.IsTracelessONB (d : ℕ)\n    (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ j, (b j).IsHermitian) ∧ (∀ j, (b j).trace = 0) ∧\n  ∀ j k, (b j * b k).trace = if j = k then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\theta\\in\\mathbb R^n$ for which the matrix\n$$\n\\rho_\\theta=\\frac{I_d}{d}+\\sum_{j=1}^n\\theta_j B_j\n$$\nis positive semidefinite",
+      "id": "linear-state",
+      "lean_fragment": "noncomputable def DasOnbTomography.model (d : ℕ) (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (θ : Fin (d ^ 2 - 1) → ℝ) : Matrix (Fin d) (Fin d) ℂ :=\n  (1 / (d : ℂ)) • 1 + ∑ j, (θ j : ℂ) • b j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use identity weight on the $n$ parameters. Every locally unbiased family $X=(X_j)_{j=1}^n$ consists of Hermitian matrices satisfying\n$$\n\\operatorname{tr}(\\rho_\\theta X_k)=\\theta_k,\\qquad\n\\operatorname{tr}(B_j X_k)=\\delta_{jk}.\n$$",
+      "id": "local-unbiasedness",
+      "lean_fragment": "def DasOnbTomography.IsLUB (d : ℕ) (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (θ : Fin (d ^ 2 - 1) → ℝ)\n    (x : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ k, (x k).IsHermitian) ∧ (∀ k, (DasOnbTomography.model d b θ * x k).trace = (θ k : ℂ)) ∧\n  ∀ j k, (b j * x k).trace = if j = k then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $Z_{jk}=\\operatorname{tr}(\\rho_\\theta X_jX_k)$, take $\\operatorname{Im}Z$ entrywise",
+      "id": "covariance-entries",
+      "lean_fragment": "noncomputable def DasOnbTomography.zMatrix {d n : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (x : Fin n → Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun j k => (ρ * x j * x k).trace\n\n/-- Entrywise imaginary part, embedded into the complex matrices for the trace norm. -/\nnoncomputable def DasOnbTomography.imPart {n : ℕ}\n    (a : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun j k => ((a j k).im : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "use the trace norm $\\lVert A\\rVert_1=\\operatorname{tr}\\sqrt{A^\\dagger A}$.",
+      "id": "trace-norm",
+      "lean_fragment": "noncomputable def DasOnbTomography.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Holevo bound uses the infimum over those $X$.\n\n$$\nC_{\\mathrm{HCRB}}[\\rho_\\theta]=\\inf_X\n\\left(\\operatorname{Re}\\operatorname{tr}(Z)+\\lVert\\operatorname{Im}Z\\rVert_1\\right)\n-\\sum_{j=1}^n\\theta_j^2.\n$$",
+      "id": "holevo-cost",
+      "lean_fragment": "  sInf {c : ℝ | ∃ x, DasOnbTomography.IsLUB d b θ x ∧\n    c = (DasOnbTomography.zMatrix (DasOnbTomography.model d b θ) x).trace.re +\n      DasOnbTomography.traceNorm\n        (DasOnbTomography.imPart (DasOnbTomography.zMatrix (DasOnbTomography.model d b θ) x))} -\n    ∑ j, θ j ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Nagaoka–Hayashi bound uses the same $X$ and Hermitian blocks $L_{jk}=L_{kj}$. The $nd\\times nd$ matrix with $(j,k)$ block $L_{jk}-X_jX_k$ must be positive semidefinite.",
+      "id": "nagaoka-hayashi-feasibility",
+      "lean_fragment": "  (∀ j k, (l j k).IsHermitian) ∧ (∀ j k, l j k = l k j) ∧\n  (show Matrix (Fin n × Fin d) (Fin n × Fin d) ℂ from\n    fun a b => (l a.1 b.1 - x a.1 * x b.1) a.2 b.2).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_{\\mathrm{NHCRB}}[\\rho_\\theta]=\\inf_{X,L}\n\\operatorname{Re}\\sum_{j=1}^n\\operatorname{tr}(\\rho_\\theta L_{jj})-\\sum_{j=1}^n\\theta_j^2.\n$$",
+      "id": "nagaoka-hayashi-cost",
+      "lean_fragment": "  sInf {c : ℝ | ∃ x l, DasOnbTomography.IsLUB d b θ x ∧ DasOnbTomography.IsAdmissible x l ∧\n    c = (∑ j, (DasOnbTomography.model d b θ * l j j).trace).re} - ∑ j, θ j ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is positive semidefinite, prove that the identity-weight Nagaoka–Hayashi and Holevo Cramér–Rao bounds satisfy\n$$\nC_{\\mathrm{NHCRB}}[\\rho_\\theta]\\le (d+1)\\,C_{\\mathrm{HCRB}}[\\rho_\\theta].\n$$",
+      "id": "pointwise-conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ∀ b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    DasOnbTomography.IsTracelessONB d b →\n    ∀ θ : Fin (d ^ 2 - 1) → ℝ, (DasOnbTomography.model d b θ).PosSemidef →\n      DasOnbTomography.nhcrb d b θ ≤ ((d : ℝ) + 1) * DasOnbTomography.hcrb d b θ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e16147eafe13188674b0e80e02f1ad697e6db7c",
+  "reading": {
+    "en": {
+      "contribution": "The target states the pointwise factor d+1 inequality in the full orthonormal model. It preserves the two optimization costs and uses the archived positive semidefinite domain, including singular states.",
+      "credit": "Das, Conlon, Suzuki, Yung, Lam and Assad propose the bound in arXiv:2405.09622v2 §3.2.1 after Theorem 3. Their Theorems 2 and 3 give attainment at the maximally mixed state and the weaker d+2 bound, respectively. The fixed TrureTuring declaration proves the archived inequality.",
+      "motivation": "The two Cramér–Rao bounds compare precision limits for estimating all coordinates of a qudit state. The conjecture asks for the sharp dimension factor in the identity-weight comparison.",
+      "statement": "For every integer $d\\ge 2$, let $n=d^2-1$ and let $(B_j)_{j=1}^n$ be a Hilbert–Schmidt orthonormal basis of the real vector space of traceless Hermitian $d\\times d$ complex matrices. For every $\\theta\\in\\mathbb R^n$ for which the matrix\n$$\n\\rho_\\theta=\\frac{I_d}{d}+\\sum_{j=1}^n\\theta_j B_j\n$$\nis positive semidefinite, prove that the identity-weight Nagaoka–Hayashi and Holevo Cramér–Rao bounds satisfy\n$$\nC_{\\mathrm{NHCRB}}[\\rho_\\theta]\\le (d+1)\\,C_{\\mathrm{HCRB}}[\\rho_\\theta].\n$$\nThe basis is normalized by $\\operatorname{tr}(B_j B_k)=\\delta_{jk}$, so $\\operatorname{tr}(\\rho_\\theta)=1$ follows from the model. The inequality gives the pointwise upper bound $d+1$ on the NHCRB-to-HCRB ratio.",
+      "title": "Das et al.’s NHCRB-to-HCRB conjecture for full orthonormal qudit tomography"
+    },
+    "zh": {
+      "contribution": "此命题保留完整正交归一模型中的两项优化代价，登记逐态的 d+1 倍不等式。状态域沿档案扩展至奇异半正定态。",
+      "credit": "Das、Conlon、Suzuki、Yung、Lam 和 Assad 在 arXiv:2405.09622v2 第 3.2.1 节定理 3 后提出该上界。原文定理 2 给出最大混态处取等，定理 3 给出 d+2 上界。固定的 TrureTuring 声明证明档案中的逐态不等式。",
+      "motivation": "两种 Cramér–Rao 界比较测量多能级量子态全部坐标时的精度限制。猜想关心单位权重下这两界的精确维数因子。",
+      "statement": "对每个整数 $d\\ge 2$，令 $n=d^2-1$，取无迹 Hermitian 复 $d\\times d$ 矩阵所成实向量空间的任意 Hilbert–Schmidt 正交归一基 $(B_j)_{j=1}^n$。对每个使\n$$\n\\rho_\\theta=\\frac{I_d}{d}+\\sum_{j=1}^n\\theta_j B_j\n$$\n为半正定矩阵的 $\\theta\\in\\mathbb R^n$，证明单位权重下的 Nagaoka–Hayashi 与 Holevo Cramér–Rao 界满足\n$$\nC_{\\mathrm{NHCRB}}[\\rho_\\theta]\\le (d+1)\\,C_{\\mathrm{HCRB}}[\\rho_\\theta].\n$$\n基的归一化为 $\\operatorname{tr}(B_j B_k)=\\delta_{jk}$，模型自动满足 $\\operatorname{tr}(\\rho_\\theta)=1$。该不等式给出每个状态下 NHCRB 与 HCRB 比值的上界 $d+1$。",
+      "title": "Das 等关于多能级量子态完整正交归一层析的 NHCRB 与 HCRB 比值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235556-9572-DasOnbTomographyHolevoRatio",
+  "review_scope": {
+    "boundary_cases": "The zero parameter yields the maximally mixed state. The dimension-two case and singular positive semidefinite model states are included under the archived scope.",
+    "correspondence": {
+      "conclusion": "The Lean conclusion has NHCRB on the left and (d+1) times HCRB on the right. It holds pointwise at each allowed state.",
+      "correspondence": "The paper’s ONB invariance transfers the identity-weight Gell-Mann comparison to every orthonormal basis. Positive HCRB gives the paper’s ratio inequality on the full-rank subset.",
+      "definitions": "The model and ONB normalization are fixed in §5.2, and the two identity-weight costs use §2 Eqs. (4)–(6) with their uncentered local unbiasedness and common parameter-square subtraction.",
+      "hypotheses": "The target quantifies over finite complex dimensions d ≥ 2, every full Hilbert–Schmidt ONB of traceless Hermitian matrices and all real parameters with positive semidefinite model state.",
+      "reviewer": "site-review-LcTXLZoxCUNyVppokvKEmyHmOmfdVsKY2VyNpYQWWPo",
+      "scope": "The archived target also covers singular states under the same algebraic cost definitions. Theorem 2 provides sharpness in the paper. Weighted and partial models, arbitrary smooth models and MICRB have separate questions.",
+      "source_statement": "The final proposal in the paragraph after Theorem 3, §3.2.1 p. 8, bounds the model’s maximum NHCRB/HCRB ratio by d+1."
+    },
+    "dependencies": "Paper §2 Eqs. (4)–(6), §3.1 Eq. (9) and the full-rank convention, §3.2.1 Theorems 2 and 3 with the intervening scope discussion, and §5.2 Eq. (23), Eq. (30) and Lemma 1. The frozen target imports Mathlib and the candidate proof cites fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "Dimension is natural, parameter indices are finite of cardinality d²−1, parameters are real and state and estimator matrices are complex. The NHCRB cone acts on the product of parameter and quantum indices.",
+    "nonvacuity": "The normalized Gell-Mann basis and zero parameter witness the antecedents. The recorded upstream basis and primal blocks provide feasible values. The Holevo cost set is a singleton, the real uncentered NHCRB cost is bounded below, and HCRB is strictly positive.",
+    "preparer": "site-publication-2e16147eafe13188674b0e80e02f1ad697e6db7c",
+    "reviewer": "site-review-LcTXLZoxCUNyVppokvKEmyHmOmfdVsKY2VyNpYQWWPo",
+    "source_sha256": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d",
+    "target_digest": "ec42fd5c21dfe0144aa06171fada7cebae6ff1bd15aace278272046721dd7164"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aritra Das",
+      "Lorcán O. Conlon",
+      "Jun Suzuki",
+      "Simon K. Yung",
+      "Ping K. Lam",
+      "Syed M. Assad"
+    ],
+    "locator": "arXiv:2405.09622v2, §3.2.1, p. 8, left column, paragraph immediately after Theorem 3. The proposed bound is the sentence beginning “Thus for the linear GMM model”.",
+    "path": "README.md",
+    "prior_credit": "Das et al. prove that the ratio equals d+1 at the maximally mixed state (Theorem 2) and give the universal upper bound d+2 for orthonormal tomography (Theorem 3). The cited TrureTuring Lean result proves the proposed pointwise d+1 bound for every dimension d ≥ 2, every full orthonormal traceless Hermitian basis and every positive semidefinite model state with identity weight.",
+    "revision": "2e16147eafe13188674b0e80e02f1ad697e6db7c",
+    "sha256": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d"
+  },
+  "source_digest": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d",
+  "sources": {
+    "README.md": {
+      "sha256": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\nopen Matrix\n\n/-- The trace norm is the real trace of the positive square root of Aᴴ A. -/\nnoncomputable def DasOnbTomography.traceNorm {m n R : Type*}\n    [Fintype m] [Fintype n] [RCLike R] (A : Matrix m n R) : ℝ :=\n  open Classical in\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- Hilbert–Schmidt orthonormal traceless Hermitian matrices, with source normalization. -/\ndef DasOnbTomography.IsTracelessONB (d : ℕ)\n    (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ j, (b j).IsHermitian) ∧ (∀ j, (b j).trace = 0) ∧\n  ∀ j k, (b j * b k).trace = if j = k then 1 else 0\n\n/-- The full linear tomography model. The target assumes a positive semidefinite state. -/\nnoncomputable def DasOnbTomography.model (d : ℕ) (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (θ : Fin (d ^ 2 - 1) → ℝ) : Matrix (Fin d) (Fin d) ℂ :=\n  (1 / (d : ℂ)) • 1 + ∑ j, (θ j : ℂ) • b j\n\n/-- The source's uncentered locally unbiased operators. -/\ndef DasOnbTomography.IsLUB (d : ℕ) (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (θ : Fin (d ^ 2 - 1) → ℝ)\n    (x : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ k, (x k).IsHermitian) ∧ (∀ k, (DasOnbTomography.model d b θ * x k).trace = (θ k : ℂ)) ∧\n  ∀ j k, (b j * x k).trace = if j = k then 1 else 0\n\n/-- The complex covariance matrix before subtracting the parameter square. -/\nnoncomputable def DasOnbTomography.zMatrix {d n : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (x : Fin n → Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun j k => (ρ * x j * x k).trace\n\n/-- Entrywise imaginary part, embedded into the complex matrices for the trace norm. -/\nnoncomputable def DasOnbTomography.imPart {n : ℕ}\n    (a : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun j k => ((a j k).im : ℂ)\n\n/-- Symmetric Hermitian blocks and the source's semidefinite constraint.\nThe block matrix is indexed by pairs consisting of a parameter and a quantum index. -/\ndef DasOnbTomography.IsAdmissible {d n : ℕ} (x : Fin n → Matrix (Fin d) (Fin d) ℂ)\n    (l : Fin n → Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ j k, (l j k).IsHermitian) ∧ (∀ j k, l j k = l k j) ∧\n  (show Matrix (Fin n × Fin d) (Fin n × Fin d) ℂ from\n    fun a b => (l a.1 b.1 - x a.1 * x b.1) a.2 b.2).PosSemidef\n\n/-- Holevo Cramér–Rao bound with identity weight, as the source infimum. -/\nnoncomputable def DasOnbTomography.hcrb (d : ℕ) (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (θ : Fin (d ^ 2 - 1) → ℝ) : ℝ :=\n  sInf {c : ℝ | ∃ x, DasOnbTomography.IsLUB d b θ x ∧\n    c = (DasOnbTomography.zMatrix (DasOnbTomography.model d b θ) x).trace.re +\n      DasOnbTomography.traceNorm\n        (DasOnbTomography.imPart (DasOnbTomography.zMatrix (DasOnbTomography.model d b θ) x))} -\n    ∑ j, θ j ^ 2\n\n/-- Nagaoka–Hayashi Cramér–Rao bound with identity weight, as the source infimum. -/\nnoncomputable def DasOnbTomography.nhcrb (d : ℕ) (b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ)\n    (θ : Fin (d ^ 2 - 1) → ℝ) : ℝ :=\n  sInf {c : ℝ | ∃ x l, DasOnbTomography.IsLUB d b θ x ∧ DasOnbTomography.IsAdmissible x l ∧\n    c = (∑ j, (DasOnbTomography.model d b θ * l j j).trace).re} - ∑ j, θ j ^ 2\n\n/-- The full-ONB form of the conjecture of Das et al., arXiv:2405.09622v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    ∀ b : Fin (d ^ 2 - 1) → Matrix (Fin d) (Fin d) ℂ,\n    DasOnbTomography.IsTracelessONB d b →\n    ∀ θ : Fin (d ^ 2 - 1) → ℝ, (DasOnbTomography.model d b θ).PosSemidef →\n      DasOnbTomography.nhcrb d b θ ≤ ((d : ℝ) + 1) * DasOnbTomography.hcrb d b θ\n",
+    "state": "preparing",
+    "target_digest": "ec42fd5c21dfe0144aa06171fada7cebae6ff1bd15aace278272046721dd7164"
+  },
+  "target_id": "proposition"
+}

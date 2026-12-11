@@ -24,6 +24,30 @@
           "value": "该上界确定了多能级量子态完整正交归一层析中 NHCRB 与 HCRB 最大比值对维数的精确依赖。原文定理 2 给出在最大混态处达到上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero parameter yields the maximally mixed state. The dimension-two case and singular positive semidefinite model states are included under the archived scope.",
+        "correspondence": {
+          "conclusion": "The Lean conclusion has NHCRB on the left and (d+1) times HCRB on the right. It holds pointwise at each allowed state.",
+          "correspondence": "The paper’s ONB invariance transfers the identity-weight Gell-Mann comparison to every orthonormal basis. Positive HCRB gives the paper’s ratio inequality on the full-rank subset.",
+          "definitions": "The model and ONB normalization are fixed in §5.2, and the two identity-weight costs use §2 Eqs. (4)–(6) with their uncentered local unbiasedness and common parameter-square subtraction.",
+          "hypotheses": "The target quantifies over finite complex dimensions d ≥ 2, every full Hilbert–Schmidt ONB of traceless Hermitian matrices and all real parameters with positive semidefinite model state.",
+          "reviewer": "site-review-LcTXLZoxCUNyVppokvKEmyHmOmfdVsKY2VyNpYQWWPo",
+          "scope": "The archived target also covers singular states under the same algebraic cost definitions. Theorem 2 provides sharpness in the paper. Weighted and partial models, arbitrary smooth models and MICRB have separate questions.",
+          "source_statement": "The final proposal in the paragraph after Theorem 3, §3.2.1 p. 8, bounds the model’s maximum NHCRB/HCRB ratio by d+1."
+        },
+        "dependencies": "Paper §2 Eqs. (4)–(6), §3.1 Eq. (9) and the full-rank convention, §3.2.1 Theorems 2 and 3 with the intervening scope discussion, and §5.2 Eq. (23), Eq. (30) and Lemma 1. The frozen target imports Mathlib and the candidate proof cites fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "Dimension is natural, parameter indices are finite of cardinality d²−1, parameters are real and state and estimator matrices are complex. The NHCRB cone acts on the product of parameter and quantum indices.",
+        "evidence": {
+          "audit_sha256": "80e18ec3e7d439ff8cc2839f605b3823be62fd093180e5403965a6ae91e45269",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a8e5d43555051fe097fcac3ddd14ba68cfe5592a1e8ffe1c2d1a56100c8e9721"
+        },
+        "nonvacuity": "The normalized Gell-Mann basis and zero parameter witness the antecedents. The recorded upstream basis and primal blocks provide feasible values. The Holevo cost set is a singleton, the real uncentered NHCRB cost is bounded below, and HCRB is strictly positive.",
+        "preparer": "site-publication-2e16147eafe13188674b0e80e02f1ad697e6db7c",
+        "reviewer": "site-review-LcTXLZoxCUNyVppokvKEmyHmOmfdVsKY2VyNpYQWWPo",
+        "source_sha256": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d",
+        "target_digest": "ec42fd5c21dfe0144aa06171fada7cebae6ff1bd15aace278272046721dd7164"
+      },
       "source": {
         "authors": [
           "Aritra Das",
@@ -39,7 +63,7 @@
         "revision": "2e16147eafe13188674b0e80e02f1ad697e6db7c",
         "sha256": "443c678fd7516e7bbedc56e02a79e87b2c4ab04e0f7911b406bf1cf2e81a381d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec42fd5c21dfe0144aa06171fada7cebae6ff1bd15aace278272046721dd7164"
     }
   }
